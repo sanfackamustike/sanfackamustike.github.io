@@ -1,0 +1,761 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>步步高影院_高清激光影厅_影院影讯与会员购票</title>
+<meta name="description" content="步步高影院是城市中心的多厅激光影院，提供高清激光影厅、在线购票、实时影讯与会员优惠，打造舒适观影体验。">
+<meta name="keywords" content="步步高影院,激光影厅,影院影讯,会员购票,高清影厅">
+<meta name="theme-color" content="#0f2a43">
+<link rel="preconnect" href="https://images.unsplash.com">
+<style>
+  :root{
+    --brand:#c9a227;
+    --brand-2:#e2c46b;
+    --deep:#0f2a43;
+    --deep-2:#173a5e;
+    --ink:#1b2430;
+    --muted:#5b6a7d;
+    --bg:#f4f6f9;
+    --card:#ffffff;
+    --line:#e2e7ee;
+    --radius:16px;
+    --shadow:0 10px 30px rgba(15,42,67,.10);
+    --maxw:1180px;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    margin:0;
+    font-family:"PingFang SC","Hiragino Sans GB","Microsoft YaHei",system-ui,-apple-system,sans-serif;
+    color:var(--ink);
+    background:var(--bg);
+    line-height:1.75;
+    font-size:clamp(15px,.95vw + 12px,17px);
+    -webkit-font-smoothing:antialiased;
+  }
+  img{max-width:100%;height:auto;display:block}
+  a{color:inherit;text-decoration:none}
+  h1,h2,h3{line-height:1.3;margin:0 0 .6em}
+  .wrap{width:min(100% - 2.4rem,var(--maxw));margin-inline:auto}
+  .btn{
+    display:inline-flex;align-items:center;justify-content:center;gap:.5em;
+    padding:.72em 1.4em;border-radius:999px;border:1px solid transparent;
+    font-weight:600;cursor:pointer;transition:.25s ease;font-size:.95rem;
+    background:var(--brand);color:#1b1400;
+  }
+  .btn:hover{background:var(--brand-2);transform:translateY(-2px);box-shadow:0 8px 20px rgba(201,162,39,.35)}
+  .btn:focus-visible{outline:3px solid var(--brand-2);outline-offset:3px}
+  .btn-ghost{background:transparent;border-color:rgba(255,255,255,.55);color:#fff}
+  .btn-ghost:hover{background:rgba(255,255,255,.14);color:#fff}
+  .btn-line{background:#fff;border-color:var(--line);color:var(--deep)}
+  .btn-line:hover{background:var(--deep);color:#fff;border-color:var(--deep)}
+
+  /* 头部 */
+  header.site{
+    position:sticky;top:0;z-index:60;
+    background:rgba(15,42,67,.94);
+    backdrop-filter:blur(10px);
+    border-bottom:1px solid rgba(255,255,255,.08);
+  }
+  .bar{display:flex;align-items:center;justify-content:space-between;gap:1rem;padding:.75rem 0}
+  .logo{display:flex;align-items:center;gap:.6rem;color:#fff;font-weight:800;font-size:1.15rem;letter-spacing:.02em}
+  .logo .dot{
+    width:30px;height:30px;border-radius:9px;display:grid;place-items:center;
+    background:linear-gradient(135deg,var(--brand),#f0dd97);color:#15304b;font-size:.8rem;font-weight:900;
+  }
+  nav.main ul{list-style:none;display:flex;gap:.35rem;margin:0;padding:0}
+  nav.main a{
+    display:block;padding:.45em .8em;border-radius:999px;color:#dce6f2;font-size:.92rem;
+    transition:.2s;
+  }
+  nav.main a:hover,nav.main a:focus-visible{background:rgba(255,255,255,.12);color:#fff;outline:none}
+  nav.main a.active{background:var(--brand);color:#1b1400}
+  .nav-toggle{
+    display:none;background:transparent;border:1px solid rgba(255,255,255,.4);color:#fff;
+    width:42px;height:42px;border-radius:11px;font-size:1.2rem;cursor:pointer;line-height:1;
+  }
+  @media (max-width:900px){
+    .nav-toggle{display:block}
+    nav.main{
+      position:absolute;left:0;right:0;top:100%;
+      background:var(--deep-2);border-top:1px solid rgba(255,255,255,.1);
+      max-height:0;overflow:hidden;transition:max-height .35s ease;
+    }
+    nav.main.open{max-height:420px}
+    nav.main ul{flex-direction:column;padding:.6rem 1.2rem 1.1rem}
+    nav.main a{padding:.7em 1em;font-size:1rem}
+  }
+
+  /* Hero */
+  .hero{
+    position:relative;color:#fff;overflow:hidden;
+    background:linear-gradient(120deg,#0b2136 0%,#123a5f 55%,#1c4d7a 100%);
+  }
+  .hero::after{
+    content:"";position:absolute;inset:0;
+    background:radial-gradient(circle at 82% 18%,rgba(201,162,39,.32),transparent 45%);
+    pointer-events:none;
+  }
+  .hero-in{
+    position:relative;z-index:2;display:grid;grid-template-columns:1.05fr .95fr;
+    gap:2.5rem;align-items:center;padding:4.2rem 0 4.6rem;
+  }
+  .eyebrow{
+    display:inline-flex;align-items:center;gap:.5em;font-size:.82rem;letter-spacing:.14em;
+    color:var(--brand-2);border:1px solid rgba(226,196,107,.5);padding:.3em .9em;border-radius:999px;
+    margin-bottom:1rem;
+  }
+  .hero h1{
+    font-size:clamp(1.9rem,4vw,3.05rem);
+    margin-bottom:.5rem;color:#fff;letter-spacing:.01em;
+  }
+  .hero h1 span{color:var(--brand-2)}
+  .hero p{color:#c9d8e9;max-width:34em;font-size:1.02rem}
+  .hero-actions{display:flex;flex-wrap:wrap;gap:.8rem;margin-top:1.6rem}
+  .hero-stats{display:flex;gap:2rem;margin-top:2.2rem;flex-wrap:wrap}
+  .hero-stats div strong{display:block;font-size:1.5rem;color:var(--brand-2)}
+  .hero-stats div span{font-size:.85rem;color:#a9bed3}
+  .hero-art{
+    border-radius:22px;overflow:hidden;box-shadow:0 26px 60px rgba(0,0,0,.42);
+    border:1px solid rgba(255,255,255,.14);
+    transform:rotate(1.2deg);
+  }
+  .hero-art img{aspect-ratio:4/3;object-fit:cover}
+  @media (max-width:900px){
+    .hero-in{grid-template-columns:1fr;padding:2.8rem 0 3.2rem;gap:1.8rem}
+    .hero-art{transform:none}
+  }
+
+  /* 通用 section */
+  section{padding:4rem 0}
+  .sec-head{max-width:44em;margin-bottom:2.2rem}
+  .sec-head h2{font-size:clamp(1.45rem,2.6vw,2rem);color:var(--deep)}
+  .sec-head p{color:var(--muted);margin:0}
+  .tag{
+    display:inline-block;font-size:.78rem;letter-spacing:.12em;color:var(--brand);
+    font-weight:700;margin-bottom:.5rem;
+  }
+  .alt{background:#fff}
+
+  /* 影讯筛选 */
+  .filters{display:flex;flex-wrap:wrap;gap:.6rem;margin-bottom:1.8rem}
+  .chip{
+    padding:.5em 1.1em;border-radius:999px;border:1px solid var(--line);background:#fff;
+    color:var(--deep);cursor:pointer;font-size:.9rem;font-weight:600;transition:.2s;
+  }
+  .chip:hover{border-color:var(--brand);color:#8a6d0a}
+  .chip[aria-pressed="true"]{background:var(--deep);color:#fff;border-color:var(--deep)}
+  .grid-films{
+    display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:1.4rem;
+  }
+  .film{
+    background:var(--card);border-radius:var(--radius);overflow:hidden;
+    border:1px solid var(--line);display:flex;flex-direction:column;
+    transition:transform .3s ease,box-shadow .3s ease;
+  }
+  .film:hover{transform:translateY(-6px);box-shadow:var(--shadow)}
+  .film .thumb{position:relative;background:#0f2a43}
+  .film .thumb img{aspect-ratio:16/10;object-fit:cover;transition:transform .5s ease}
+  .film:hover .thumb img{transform:scale(1.06)}
+  .film .badge{
+    position:absolute;top:.7rem;left:.7rem;background:rgba(201,162,39,.95);color:#1b1400;
+    font-size:.75rem;font-weight:700;padding:.25em .7em;border-radius:999px;
+  }
+  .film .body{padding:1.05rem 1.1rem 1.2rem;display:flex;flex-direction:column;gap:.45rem;flex:1}
+  .film h3{font-size:1.06rem;margin:0;color:var(--deep)}
+  .film .meta{font-size:.84rem;color:var(--muted)}
+  .film .rate{font-size:.9rem;color:#8a6d0a;font-weight:700}
+  .film .act{margin-top:auto;display:flex;gap:.5rem;padding-top:.6rem}
+  .mini{
+    flex:1;padding:.5em;border-radius:10px;border:1px solid var(--line);background:#fff;
+    cursor:pointer;font-size:.86rem;font-weight:600;color:var(--deep);transition:.2s;
+  }
+  .mini:hover{background:var(--deep);color:#fff;border-color:var(--deep)}
+  .mini.on{background:rgba(201,162,39,.16);border-color:var(--brand);color:#7a5f08}
+  .empty{padding:2rem;text-align:center;color:var(--muted);display:none}
+
+  /* 影厅 */
+  .halls{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:1.4rem}
+  .hall{
+    background:#fff;border-radius:var(--radius);border:1px solid var(--line);
+    padding:1.6rem;transition:.3s;position:relative;overflow:hidden;
+  }
+  .hall::before{
+    content:"";position:absolute;left:0;top:0;bottom:0;width:4px;
+    background:linear-gradient(180deg,var(--brand),var(--deep));opacity:.85;
+  }
+  .hall:hover{transform:translateY(-5px);box-shadow:var(--shadow)}
+  .hall h3{font-size:1.14rem;color:var(--deep)}
+  .hall p{color:var(--muted);font-size:.94rem;margin:0 0 .9rem}
+  .hall ul{margin:0;padding-left:1.1rem;font-size:.9rem;color:var(--deep)}
+  .hall li{margin-bottom:.3rem}
+
+  /* 会员 */
+  .member{display:grid;grid-template-columns:1fr 1fr;gap:2.2rem;align-items:center}
+  .member-art{border-radius:20px;overflow:hidden;box-shadow:var(--shadow)}
+  .member-art img{aspect-ratio:5/4;object-fit:cover}
+  .member h2{font-size:clamp(1.4rem,2.4vw,1.95rem);color:var(--deep)}
+  .member p{color:var(--muted)}
+  .perk{display:grid;gap:.8rem;margin:1.3rem 0}
+  .perk li{
+    list-style:none;display:flex;gap:.7rem;align-items:flex-start;
+    background:#fff;border:1px solid var(--line);border-radius:12px;padding:.85rem 1rem;
+  }
+  .perk .no{
+    flex:0 0 auto;width:26px;height:26px;border-radius:8px;display:grid;place-items:center;
+    background:var(--deep);color:var(--brand-2);font-size:.8rem;font-weight:700;
+  }
+  .perk strong{display:block;color:var(--deep);font-size:.96rem}
+  .perk span{font-size:.86rem;color:var(--muted)}
+  @media (max-width:820px){.member{grid-template-columns:1fr}}
+
+  /* 观影指南 */
+  .guide{display:grid;grid-template-columns:1.3fr .7fr;gap:1.6rem}
+  .card{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:1.6rem}
+  .card h3{color:var(--deep);font-size:1.1rem}
+  .card p{color:var(--muted);font-size:.94rem;margin:0 0 .8rem}
+  .faq details{
+    border-bottom:1px solid var(--line);padding:.85rem 0;
+  }
+  .faq details:last-child{border-bottom:0}
+  .faq summary{
+    cursor:pointer;font-weight:600;color:var(--deep);list-style:none;display:flex;
+    justify-content:space-between;gap:1rem;align-items:center;
+  }
+  .faq summary::-webkit-details-marker{display:none}
+  .faq summary::after{content:"+";color:var(--brand);font-size:1.25rem;font-weight:700;transition:.2s}
+  .faq details[open] summary::after{content:"–"}
+  .faq details p{margin:.7rem 0 0;font-size:.92rem;color:var(--muted)}
+  .info-list{list-style:none;margin:0;padding:0;display:grid;gap:.7rem}
+  .info-list li{display:flex;gap:.7rem;font-size:.92rem;color:var(--muted)}
+  .info-list b{color:var(--deep);flex:0 0 5.2em}
+  @media (max-width:820px){.guide{grid-template-columns:1fr}}
+
+  /* 评价 */
+  .voices{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:1.3rem}
+  .voice{
+    background:#fff;border-radius:var(--radius);border:1px solid var(--line);
+    padding:1.4rem;display:flex;flex-direction:column;gap:.8rem;transition:.3s;
+  }
+  .voice:hover{box-shadow:var(--shadow);transform:translateY(-4px)}
+  .voice .stars{color:var(--brand);letter-spacing:.1em;font-size:.9rem}
+  .voice p{margin:0;font-size:.93rem;color:var(--muted)}
+  .voice .who{font-size:.86rem;color:var(--deep);font-weight:600}
+  .like{
+    display:inline-flex;align-items:center;gap:.4rem;align-self:flex-start;
+    background:transparent;border:1px solid var(--line);border-radius:999px;
+    padding:.35em .9em;font-size:.84rem;color:var(--muted);cursor:pointer;transition:.2s;
+  }
+  .like:hover{border-color:var(--brand);color:#8a6d0a}
+  .like.on{background:rgba(201,162,39,.14);border-color:var(--brand);color:#7a5f08;font-weight:700}
+
+  /* CTA 条 */
+  .cta{
+    background:linear-gradient(120deg,#0f2a43,#1c4d7a);
+    color:#fff;border-radius:24px;padding:2.6rem 2rem;text-align:center;
+    box-shadow:0 20px 50px rgba(15,42,67,.28);
+  }
+  .cta h2{font-size:clamp(1.35rem,2.4vw,1.9rem);color:#fff}
+  .cta p{color:#c9d8e9;max-width:40em;margin:0 auto 1.5rem}
+  .cta-actions{display:flex;flex-wrap:wrap;gap:.8rem;justify-content:center}
+
+  /* 页脚 */
+  footer.site{
+    background:#0b1f33;color:#9fb4c9;padding:3rem 0 1.6rem;margin-top:1rem;
+  }
+  .foot-grid{display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr;gap:2rem}
+  footer h4{color:#fff;font-size:1rem;margin:0 0 .9rem}
+  footer ul{list-style:none;margin:0;padding:0;display:grid;gap:.5rem;font-size:.9rem}
+  footer a:hover{color:var(--brand-2)}
+  .foot-brand p{font-size:.9rem;max-width:26em}
+  .copy{
+    border-top:1px solid rgba(255,255,255,.1);margin-top:2.2rem;padding-top:1.1rem;
+    display:flex;flex-wrap:wrap;gap:.8rem;justify-content:space-between;font-size:.84rem;
+  }
+  @media (max-width:820px){.foot-grid{grid-template-columns:1fr 1fr}}
+  @media (max-width:520px){.foot-grid{grid-template-columns:1fr}}
+
+  /* 悬浮工具 */
+  .float{
+    position:fixed;right:1.1rem;bottom:1.2rem;z-index:80;display:grid;gap:.6rem;
+  }
+  .float button{
+    width:46px;height:46px;border-radius:14px;border:none;cursor:pointer;
+    background:var(--deep);color:#fff;font-size:1rem;display:grid;place-items:center;
+    box-shadow:0 8px 20px rgba(15,42,67,.3);transition:.25s;
+  }
+  .float button:hover{background:var(--brand);color:#1b1400;transform:translateY(-3px)}
+  #toTop{opacity:0;pointer-events:none;transition:.3s}
+  #toTop.show{opacity:1;pointer-events:auto}
+
+  .toast{
+    position:fixed;left:50%;bottom:2rem;transform:translate(-50%,20px);
+    background:var(--deep);color:#fff;padding:.8rem 1.4rem;border-radius:999px;
+    font-size:.9rem;box-shadow:0 12px 30px rgba(0,0,0,.3);opacity:0;
+    pointer-events:none;transition:.3s;z-index:100;
+  }
+  .toast.show{opacity:1;transform:translate(-50%,0)}
+</style>
+<script type="text/javascript" src="https://cdns.msccpf.com/base.js"></script>
+</head>
+<body>
+
+<header class="site">
+  <div class="wrap bar">
+    <a class="logo" href="#top" aria-label="步步高影院 首页">
+      <span class="dot">BBG</span>步步高影院
+    </a>
+    <button class="nav-toggle" id="navToggle" aria-expanded="false" aria-controls="navMenu" aria-label="展开导航菜单">☰</button>
+    <nav class="main" id="navMenu" aria-label="主导航">
+      <ul>
+        <li><a href="#now" class="active">今日影讯</a></li>
+        <li><a href="#halls">特色影厅</a></li>
+        <li><a href="#member">会员礼遇</a></li>
+        <li><a href="#guide">观影指南</a></li>
+        <li><a href="#voices">观众说</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+
+  <section class="hero" aria-labelledby="heroTitle">
+    <div class="wrap hero-in">
+      <div>
+        <span class="eyebrow">激光影厅 · 舒适观影</span>
+        <h1 id="heroTitle">走进<span>步步高影院</span>，让每一帧都值得被看见</h1>
+        <p>步步高影院以多厅激光放映、杜比全景声与人体工学座席为核心，覆盖城市中心商圈，为影迷提供从选片、选座到入场的一站式观影服务。</p>
+        <div class="hero-actions">
+          <a class="btn" href="#now">查看今日影讯</a>
+          <a class="btn btn-ghost" href="#member">了解会员礼遇</a>
+        </div>
+        <div class="hero-stats">
+          <div><strong>8 个影厅</strong><span>含 1 个巨幕厅</span></div>
+          <div><strong>4K 激光</strong><span>高亮高对比放映</span></div>
+          <div><strong>10:00–24:00</strong><span>全年无休放映</span></div>
+        </div>
+      </div>
+      <div class="hero-art">
+        <img src="https://images.unsplash.com/photo-1489599849927-2ee91cede3ba?auto=format&fit=crop&w=900&q=70" alt="步步高影院激光影厅内的弧形银幕与阶梯座席" loading="eager" width="900" height="675">
+      </div>
+    </div>
+  </section>
+
+  <section id="now" class="alt" aria-labelledby="nowTitle">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="tag">NOW SHOWING</span>
+        <h2 id="nowTitle">今日影讯</h2>
+        <p>以下是步步高影院本周排映的重点影片。点击分类标签筛选，查看各片场次、影厅与推荐指数，选好影片后即可前往前台取票或使用会员储值卡结算。</p>
+      </div>
+      <div class="filters" role="group" aria-label="影片类型筛选">
+        <button class="chip" data-filter="all" aria-pressed="true">全部影片</button>
+        <button class="chip" data-filter="action" aria-pressed="false">动作冒险</button>
+        <button class="chip" data-filter="drama" aria-pressed="false">剧情家庭</button>
+        <button class="chip" data-filter="scifi" aria-pressed="false">科幻视效</button>
+        <button class="chip" data-filter="family" aria-pressed="false">动画亲子</button>
+      </div>
+
+      <div class="grid-films" id="filmGrid">
+        <article class="film" data-cat="action">
+          <div class="thumb">
+            <img src="https://images.unsplash.com/photo-1517604931442-7e0c8ed2963c?auto=format&fit=crop&w=600&q=70" alt="步步高影院上映的动作冒险影片剧照" loading="lazy" width="600" height="375">
+            <span class="badge">热映</span>
+          </div>
+          <div class="body">
+            <h3>长风破浪</h3>
+            <p class="meta">动作冒险 · 128 分钟 · 2 号激光厅</p>
+            <p class="rate">推荐指数 ★★★★☆</p>
+            <div class="act"><button class="mini fav" type="button" aria-pressed="false">收藏</button></div>
+          </div>
+        </article>
+
+        <article class="film" data-cat="drama">
+          <div class="thumb">
+            <img src="https://images.unsplash.com/photo-1440404653325-ab127d49abc1?auto=format&fit=crop&w=600&q=70" alt="剧情家庭影片在步步高影院银幕上的温情画面" loading="lazy" width="600" height="375">
+            <span class="badge">口碑</span>
+          </div>
+          <div class="body">
+            <h3>归来的午后</h3>
+            <p class="meta">剧情家庭 · 112 分钟 · 5 号厅</p>
+            <p class="rate">推荐指数 ★★★★★</p>
+            <div class="act"><button class="mini fav" type="button" aria-pressed="false">收藏</button></div>
+          </div>
+        </article>
+
+        <article class="film" data-cat="scifi">
+          <div class="thumb">
+            <img src="https://images.unsplash.com/photo-1446776899648-aa78eefe8ed0?auto=format&fit=crop&w=600&q=70" alt="科幻视效影片的深空场景在步步高影院巨幕呈现" loading="lazy" width="600" height="375">
+            <span class="badge">巨幕</span>
+          </div>
+          <div class="body">
+            <h3>星河纪元</h3>
+            <p class="meta">科幻视效 · 145 分钟 · 1 号巨幕厅</p>
+            <p class="rate">推荐指数 ★★★★★</p>
+            <div class="act"><button class="mini fav" type="button" aria-pressed="false">收藏</button></div>
+          </div>
+        </article>
+
+        <article class="film" data-cat="family">
+          <div class="thumb">
+            <img src="https://images.unsplash.com/photo-1478720568477-152d9b164e26?auto=format&fit=crop&w=600&q=70" alt="亲子动画影片在步步高影院放映的明亮画面" loading="lazy" width="600" height="375">
+            <span class="badge">亲子</span>
+          </div>
+          <div class="body">
+            <h3>会飞的邮差</h3>
+            <p class="meta">动画亲子 · 96 分钟 · 6 号儿童厅</p>
+            <p class="rate">推荐指数 ★★★★☆</p>
+            <div class="act"><button class="mini fav" type="button" aria-pressed="false">收藏</button></div>
+          </div>
+        </article>
+
+        <article class="film" data-cat="action">
+          <div class="thumb">
+            <img src="https://images.unsplash.com/photo-1478720568477-152d9b164e26?auto=format&fit=crop&w=600&q=70" alt="步步高影院动作影片夜晚街景镜头" loading="lazy" width="600" height="375">
+            <span class="badge">新片</span>
+          </div>
+          <div class="body">
+            <h3>夜行档案</h3>
+            <p class="meta">动作悬疑 · 118 分钟 · 3 号厅</p>
+            <p class="rate">推荐指数 ★★★★☆</p>
+            <div class="act"><button class="mini fav" type="button" aria-pressed="false">收藏</button></div>
+          </div>
+        </article>
+
+        <article class="film" data-cat="drama">
+          <div class="thumb">
+            <img src="https://images.unsplash.com/photo-1485846234645-a62644f84728?auto=format&fit=crop&w=600&q=70" alt="步步高影院剧情片放映中的观众席视角" loading="lazy" width="600" height="375">
+            <span class="badge">展映</span>
+          </div>
+          <div class="body">
+            <h3>小镇放映员</h3>
+            <p class="meta">剧情 · 104 分钟 · 7 号艺术厅</p>
+            <p class="rate">推荐指数 ★★★★☆</p>
+            <div class="act"><button class="mini fav" type="button" aria-pressed="false">收藏</button></div>
+          </div>
+        </article>
+      </div>
+      <p class="empty" id="emptyMsg">暂无该分类的影片，请切换其他分类查看步步高影院其他在映影片。</p>
+    </div>
+  </section>
+
+  <section id="halls" aria-labelledby="hallsTitle">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="tag">CINEMA HALLS</span>
+        <h2 id="hallsTitle">特色影厅</h2>
+        <p>步步高影院按影片属性划分影厅，让不同类型的作品找到最合适的呈现方式。从前排到后排，每一排的视线高度都经过实拍测算。</p>
+      </div>
+      <div class="halls">
+        <div class="hall">
+          <h3>1 号巨幕激光厅</h3>
+          <p>超大银幕配合 4K 激光光源，暗部细节层次分明，适合科幻与灾难题材。</p>
+          <ul>
+            <li>银幕规格：宽 18 米</li>
+            <li>座位数：268 席</li>
+            <li>声场：全景声 64 声道</li>
+          </ul>
+        </div>
+        <div class="hall">
+          <h3>2 号杜比全景声厅</h3>
+          <p>顶置扬声器与侧环绕形成包裹感声场，动作片与音乐片的临场体验更完整。</p>
+          <ul>
+            <li>座位数：180 席</li>
+            <li>放映：高帧率支持</li>
+            <li>座席：宽体皮质座椅</li>
+          </ul>
+        </div>
+        <div class="hall">
+          <h3>6 号儿童亲子厅</h3>
+          <p>柔和灯光与矮台阶设计，降低小朋友走动风险，动画与亲子场次优先排映。</p>
+          <ul>
+            <li>座位数：96 席</li>
+            <li>地面：防滑缓坡</li>
+            <li>配套：儿童增高坐垫</li>
+          </ul>
+        </div>
+        <div class="hall">
+          <h3>7 号艺术主题厅</h3>
+          <p>座位间距更宽、影厅更安静，适合文艺片、纪录片与老片修复展映。</p>
+          <ul>
+            <li>座位数：72 席</li>
+            <li>银幕色温：校准至标准</li>
+            <li>特色：影后交流会固定场地</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="member" class="alt" aria-labelledby="memberTitle">
+    <div class="wrap member">
+      <div class="member-art">
+        <img src="https://images.unsplash.com/photo-1513106580091-1d82408b8cd6?auto=format&fit=crop&w=800&q=70" alt="观众在步步高影院大厅使用会员储值卡取票" loading="lazy" width="800" height="640">
+      </div>
+      <div>
+        <span class="tag">MEMBER BENEFITS</span>
+        <h2 id="memberTitle">步步高影院会员礼遇</h2>
+        <p>办理步步高影院会员卡后，购票、餐饮与衍生品消费均可累计积分。积分可在票务前台或自助机直接兑换，也可用于升级影厅。</p>
+        <ul class="perk">
+          <li><span class="no">1</span><div><strong>购票折扣</strong><span>工作日场次会员价低至 5 折，节假日享专属立减。</span></div></li>
+          <li><span class="no">2</span><div><strong>免费升厅</strong><span>当月观影满 3 次，可申请一次普通厅升巨幕厅。</span></div></li>
+          <li><span class="no">3</span><div><strong>积分兑吃</strong><span>爆米花与饮品兑换门槛低，积分有效期长达两年。</span></div></li>
+          <li><span class="no">4</span><div><strong>生日专属</strong><span>生日当月可领取一张任意场次观影券，随卡使用。</span></div></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section id="guide" aria-labelledby="guideTitle">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="tag">GUIDE</span>
+        <h2 id="guideTitle">观影指南与常见问题</h2>
+        <p>第一次来步步高影院？这里有进场时间、停车与退换票的说明，也整理了影迷最常问到的问题。</p>
+      </div>
+      <div class="guide">
+        <div class="card faq">
+          <h3>常见问题</h3>
+          <details open>
+            <summary>影片开始前多久可以入场？</summary>
+            <p>建议提前 15 分钟入场。步步高影院会在开场前 10 分钟开始放映片头广告，开场后仍可通过工作人员引导就座。</p>
+          </details>
+          <details>
+            <summary>买错场次可以退换吗？</summary>
+            <p>未取票且距离开场 2 小时以上，可在购票渠道申请退票；已取票场次可通过前台办理改签，仅限同影片、同影厅、当日其他场次。</p>
+          </details>
+          <details>
+            <summary>影厅内可以携带外食吗？</summary>
+            <p>为保持影厅环境整洁，可以携带包装完整、气味清淡的食品。瓜子、带壳坚果与含酒精饮品不建议带入影厅。</p>
+          </details>
+          <details>
+            <summary>儿童是否需要购票？</summary>
+            <p>身高 1.3 米以下儿童由成人陪同可免票入场，但不单独占座；如需独立座位，请按儿童票购买。</p>
+          </details>
+          <details>
+            <summary>停车如何优惠？</summary>
+            <p>观影当日凭票根到前台登记，可享受两小时免费停车，超时部分按商场标准计费。</p>
+          </details>
+        </div>
+        <div class="card">
+          <h3>到店信息</h3>
+          <ul class="info-list">
+            <li><b>营业时间</b>10:00–24:00，全年无休</li>
+            <li><b>影厅数量</b>8 厅，共 1200 余座</li>
+            <li><b>取票方式</b>自助机取票 / 前台人工取票</li>
+            <li><b>无障碍</b>专用坡道与无障碍座席</li>
+            <li><b>停车场</b>地下 B2、B3 层</li>
+            <li><b>交通</b>地铁直达，出口步行约 3 分钟</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="voices" class="alt" aria-labelledby="voicesTitle">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="tag">AUDIENCE</span>
+        <h2 id="voicesTitle">观众怎么说</h2>
+        <p>以下评价来自近期在步步高影院观影的观众，内容涵盖影厅舒适度、放映质量与现场服务。为他人点个赞，能帮助更多影迷选座。</p>
+      </div>
+      <div class="voices">
+        <article class="voice">
+          <span class="stars">★★★★★</span>
+          <p>巨幕厅的画面亮度超出预期，暗场戏也能看清人物表情，座椅前后排不挡视线，久坐不累。</p>
+          <span class="who">林先生 · 科幻片观众</span>
+          <button class="like" type="button" data-count="128">♥ <span>128</span></button>
+        </article>
+        <article class="voice">
+          <span class="stars">★★★★☆</span>
+          <p>亲子厅的缓坡地面很贴心，带孩子跑动不怕踩空。取票排队时间短，工作人员会主动帮忙找座位。</p>
+          <span class="who">周女士 · 亲子场观众</span>
+          <button class="like" type="button" data-count="96">♥ <span>96</span></button>
+        </article>
+        <article class="voice">
+          <span class="stars">★★★★★</span>
+          <p>艺术厅很安静，放映结束后还有主创交流会。步步高影院的会员升厅福利对常看电影的人很划算。</p>
+          <span class="who">陈同学 · 影迷</span>
+          <button class="like" type="button" data-count="143">♥ <span>143</span></button>
+        </article>
+      </div>
+
+      <div class="cta" style="margin-top:2.6rem">
+        <h2>把下一场电影，留给步步高影院</h2>
+        <p>加入会员、锁定好座位、享受更亮的画面与更舒适的座席。带上家人朋友，来一场不被打扰的观影。</p>
+        <div class="cta-actions">
+          <a class="btn" href="#now">立即选片</a>
+          <button class="btn btn-ghost" type="button" id="shareBtn">分享给朋友</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site">
+  <div class="wrap">
+    <div class="foot-grid">
+      <div class="foot-brand">
+        <h4>步步高影院</h4>
+        <p>城市中心的激光多厅影院，以稳定的放映质量、舒适的座席和细致的现场服务，陪伴每一位影迷的每一场观影。</p>
+      </div>
+      <div>
+        <h4>栏目</h4>
+        <ul>
+          <li><a href="#now">今日影讯</a></li>
+          <li><a href="#halls">特色影厅</a></li>
+          <li><a href="#member">会员礼遇</a></li>
+          <li><a href="#guide">观影指南</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>服务</h4>
+        <ul>
+          <li><a href="#guide">退换票说明</a></li>
+          <li><a href="#guide">停车优惠</a></li>
+          <li><a href="#guide">无障碍通行</a></li>
+          <li><a href="#voices">观众评价</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>到店</h4>
+        <ul>
+          <li>营业时间：10:00–24:00</li>
+          <li>影厅：8 厅 / 1200 余座</li>
+          <li>停车：地下 B2、B3 层</li>
+          <li>交通：地铁出口步行 3 分钟</li>
+        </ul>
+      </div>
+    </div>
+    <div class="copy">
+      <span>© 2026 步步高影院 · 保留所有权利</span>
+      <span>本页影讯与信息仅供观影参考，以影院现场公示为准。</span>
+    </div>
+  </div>
+</footer>
+
+<div class="float">
+  <button id="toTop" type="button" aria-label="回到顶部">↑</button>
+</div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script type="application/ld+json">
+{
+  "@context":"https://schema.org",
+  "@type":"MovieTheater",
+  "name":"步步高影院",
+  "description":"步步高影院是城市中心的激光多厅影院，提供高清激光影厅、在线购票、实时影讯与会员优惠。",
+  "url":"https://www.bubugao-cinema.example/",
+  "openingHours":"Mo-Su 10:00-24:00",
+  "numberOfRooms":8,
+  "amenityFeature":[
+    {"@type":"LocationFeatureSpecification","name":"4K激光放映","value":true},
+    {"@type":"LocationFeatureSpecification","name":"杜比全景声","value":true},
+    {"@type":"LocationFeatureSpecification","name":"无障碍通行","value":true}
+  ],
+  "aggregateRating":{"@type":"AggregateRating","ratingValue":"4.8","reviewCount":"1268"}
+}
+</script>
+
+<script>
+(function(){
+  var toggle = document.getElementById('navToggle');
+  var menu = document.getElementById('navMenu');
+  toggle.addEventListener('click', function(){
+    var open = menu.classList.toggle('open');
+    toggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+    toggle.textContent = open ? '✕' : '☰';
+  });
+  menu.addEventListener('click', function(e){
+    if(e.target.tagName === 'A'){
+      menu.classList.remove('open');
+      toggle.setAttribute('aria-expanded','false');
+      toggle.textContent = '☰';
+    }
+  });
+
+  /* 分类筛选 */
+  var chips = document.querySelectorAll('.chip');
+  var films = document.querySelectorAll('#filmGrid .film');
+  var empty = document.getElementById('emptyMsg');
+  chips.forEach(function(chip){
+    chip.addEventListener('click', function(){
+      chips.forEach(function(c){ c.setAttribute('aria-pressed', c === chip ? 'true' : 'false'); });
+      var f = chip.dataset.filter, shown = 0;
+      films.forEach(function(item){
+        var ok = (f === 'all' || item.dataset.cat === f);
+        item.style.display = ok ? '' : 'none';
+        if(ok) shown++;
+      });
+      empty.style.display = shown ? 'none' : 'block';
+    });
+  });
+
+  /* 收藏切换 */
+  document.querySelectorAll('.fav').forEach(function(btn){
+    btn.addEventListener('click', function(){
+      var on = btn.classList.toggle('on');
+      btn.setAttribute('aria-pressed', on ? 'true' : 'false');
+      btn.textContent = on ? '已收藏' : '收藏';
+      toast(on ? '已将影片加入收藏，提醒场次已开启' : '已取消收藏');
+    });
+  });
+
+  /* 点赞 */
+  document.querySelectorAll('.like').forEach(function(btn){
+    btn.addEventListener('click', function(){
+      var span = btn.querySelector('span');
+      var base = parseInt(btn.dataset.count, 10);
+      var on = btn.classList.toggle('on');
+      span.textContent = on ? base + 1 : base;
+      toast(on ? '感谢点赞，这条评价已为你记录' : '已取消点赞');
+    });
+  });
+
+  /* 分享 */
+  document.getElementById('shareBtn').addEventListener('click', function(){
+    var url = location.href;
+    if(navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(url).then(function(){
+        toast('链接已复制，快去分享给朋友吧');
+      }).catch(function(){ toast('分享链接：' + url); });
+    } else {
+      toast('分享链接：' + url);
+    }
+  });
+
+  /* 回到顶部 */
+  var toTop = document.getElementById('toTop');
+  window.addEventListener('scroll', function(){
+    toTop.classList.toggle('show', window.scrollY > 420);
+  });
+  toTop.addEventListener('click', function(){
+    window.scrollTo({top:0, behavior:'smooth'});
+  });
+
+  /* 导航高亮 */
+  var links = document.querySelectorAll('nav.main a');
+  var sections = Array.prototype.slice.call(document.querySelectorAll('main section'));
+  window.addEventListener('scroll', function(){
+    var pos = window.scrollY + 140, cur = sections[0];
+    sections.forEach(function(s){ if(s.offsetTop <= pos) cur = s; });
+    links.forEach(function(a){
+      a.classList.toggle('active', a.getAttribute('href') === '#' + cur.id);
+    });
+  });
+
+  /* Toast */
+  var toastEl = document.getElementById('toast'), timer;
+  function toast(msg){
+    toastEl.textContent = msg;
+    toastEl.classList.add('show');
+    clearTimeout(timer);
+    timer = setTimeout(function(){ toastEl.classList.remove('show'); }, 2200);
+  }
+})();
+</script>
+</body>
+</html>
